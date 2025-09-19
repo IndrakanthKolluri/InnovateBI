@@ -1,17 +1,13 @@
 // App.js
 import React from 'react';
-import { motion } from 'framer-motion';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
-import Metrics from './components/Metrics';
+import Stats from './components/Stats';
 import Services from './components/Services';
 import About from './components/About';
-import Portfolio from './components/Portfolio';
-import Pricing from './components/Pricing';
-import Testimonials from './components/Testimonials';
-import Blog from './components/Blog';
-import FAQ from './components/FAQ';
-import CTABanner from './components/CTABanner';
+import WhyChooseUs from './components/WhyChooseUs';
+import Solutions from './components/Solutions';
+import Roadmap from './components/Roadmap';
 import Footer from './components/Footer';
 
 function App() {
@@ -19,15 +15,12 @@ function App() {
     <div className="App">
       <Navbar />
       <Hero />
-      <Metrics />
+      <Stats />
       <Services />
       <About />
-      <Portfolio />
-      <Pricing />
-      <Testimonials />
-      <Blog />
-      <FAQ />
-      <CTABanner />
+      <WhyChooseUs />
+      <Solutions />
+      <Roadmap />
       <Footer />
     </div>
   );

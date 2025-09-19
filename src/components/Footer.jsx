@@ -1,134 +1,79 @@
+// components/Footer.js
 import React from 'react';
-import { motion } from 'framer-motion';
-import { Facebook, Twitter, Linkedin, Instagram, Mail, Phone, MapPin } from 'lucide-react';
 
 const Footer = () => {
-  const quickLinks = [
-    { name: 'Home', href: '#home' },
-    { name: 'Services', href: '#services' },
-    { name: 'About', href: '#about' },
-    { name: 'Portfolio', href: '#portfolio' },
-    { name: 'Testimonials', href: '#testimonials' },
-    { name: 'Contact', href: '#contact' },
-  ];
-
-  const services = [
-    { name: 'AI & Machine Learning', href: '#services' },
-    { name: 'Cloud Services', href: '#services' },
-    { name: 'Cybersecurity', href: '#services' },
-    { name: 'Digital Modernization', href: '#services' },
-    { name: 'Data Analytics', href: '#services' },
-    { name: 'Business Intelligence', href: '#services' },
-  ];
-
-  const socials = [
-    { icon: <Facebook size={20} />, href: '#' },
-    { icon: <Twitter size={20} />, href: '#' },
-    { icon: <Linkedin size={20} />, href: '#' },
-    { icon: <Instagram size={20} />, href: '#' },
-  ];
-
   return (
-    <footer id="contact" className="bg-gradient-to-b from-blue-900 to-purple-900 text-white pt-16 pb-8">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mb-16">
-          <motion.div
-            initial={{ opacity: 0, y: 50 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5 }}
-            viewport={{ once: true }}
-            className="col-span-1 md:col-span-2"
-          >
-            <h3 className="text-2xl font-bold mb-4">Innovative<span className="text-teal-400">BI</span></h3>
-            <p className="text-blue-200 mb-6 max-w-md">
-              Transforming businesses through innovative data solutions and artificial intelligence. We help you unlock the power of your data.
+    <footer className="bg-gray-900 text-white py-12">
+      <div className="container mx-auto px-4 md:px-6">
+        <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
+          <div className="md:col-span-1">
+            <img 
+              src="/images/INNOVATIVE-BI-FINAL-LOGO-WHITE.png" 
+              alt="Innovative BI Logo" 
+              className="h-10 mb-6"
+            />
+            <p className="text-gray-400 mb-6">
+              Transforming data into decisions with innovative business intelligence solutions.
             </p>
             <div className="flex space-x-4">
-              {socials.map((social, index) => (
-                <motion.a
-                  key={index}
-                  href={social.href}
-                  whileHover={{ y: -5, scale: 1.1 }}
-                  className="bg-blue-800 hover:bg-blue-700 p-2 rounded-lg transition-colors duration-300"
-                >
-                  {social.icon}
-                </motion.a>
-              ))}
+              <a href="#" className="text-gray-400 hover:text-white transition-colors">
+                <span className="sr-only">Facebook</span>
+                <svg className="h-6 w-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                  <path fillRule="evenodd" d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z" clipRule="evenodd" />
+                </svg>
+              </a>
+              <a href="#" className="text-gray-400 hover:text-white transition-colors">
+                <span className="sr-only">Twitter</span>
+                <svg className="h-6 w-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M8.29 20.251c7.547 0 11.675-6.253 11.675-11.675 0-.178 0-.355-.012-.53A8.348 8.348 0 0022 5.92a8.19 8.19 0 01-2.357.646 4.118 4.118 0 001.804-2.27 8.224 8.224 0 01-2.605.996 4.107 4.107 0 00-6.993 3.743 11.65 11.65 0 01-8.457-4.287 4.106 4.106 0 001.27 5.477A4.072 4.072 0 012.8 9.713v.052a4.105 4.105 0 003.292 4.022 4.095 4.095 0 01-1.853.07 4.108 4.108 0 003.834 2.85A8.233 8.233 0 012 18.407a11.616 11.616 0 006.29 1.84" />
+                </svg>
+              </a>
+              <a href="#" className="text-gray-400 hover:text-white transition-colors">
+                <span className="sr-only">LinkedIn</span>
+                <svg className="h-6 w-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                  <path fillRule="evenodd" d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z" clipRule="evenodd" />
+                </svg>
+              </a>
             </div>
-          </motion.div>
-
-          <motion.div
-            initial={{ opacity: 0, y: 50 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.1 }}
-            viewport={{ once: true }}
-          >
-            <h4 className="text-lg font-semibold mb-4">Quick Links</h4>
+          </div>
+          
+          <div>
+            <h3 className="text-lg font-semibold mb-4">Quick Links</h3>
             <ul className="space-y-2">
-              {quickLinks.map((link, index) => (
-                <li key={index}>
-                  <a href={link.href} className="text-blue-200 hover:text-teal-400 transition-colors duration-300">
-                    {link.name}
-                  </a>
-                </li>
-              ))}
+              <li><a href="#" className="text-gray-400 hover:text-white transition-colors">Home</a></li>
+              <li><a href="#" className="text-gray-400 hover:text-white transition-colors">Services</a></li>
+              <li><a href="#" className="text-gray-400 hover:text-white transition-colors">About</a></li>
+              <li><a href="#" className="text-gray-400 hover:text-white transition-colors">Solutions</a></li>
+              <li><a href="#" className="text-gray-400 hover:text-white transition-colors">Contact</a></li>
             </ul>
-          </motion.div>
-
-          <motion.div
-            initial={{ opacity: 0, y: 50 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.2 }}
-            viewport={{ once: true }}
-          >
-            <h4 className="text-lg font-semibold mb-4">Services</h4>
+          </div>
+          
+          <div>
+            <h3 className="text-lg font-semibold mb-4">Services</h3>
             <ul className="space-y-2">
-              {services.map((service, index) => (
-                <li key={index}>
-                  <a href={service.href} className="text-blue-200 hover:text-teal-400 transition-colors duration-300">
-                    {service.name}
-                  </a>
-                </li>
-              ))}
+              <li><a href="#" className="text-gray-400 hover:text-white transition-colors">AI & Machine Learning</a></li>
+              <li><a href="#" className="text-gray-400 hover:text-white transition-colors">Cloud Solutions</a></li>
+              <li><a href="#" className="text-gray-400 hover:text-white transition-colors">Cybersecurity</a></li>
+              <li><a href="#" className="text-gray-400 hover:text-white transition-colors">Digital Modernization</a></li>
+              <li><a href="#" className="text-gray-400 hover:text-white transition-colors">Federal Technology</a></li>
             </ul>
-          </motion.div>
-
-          <motion.div
-            initial={{ opacity: 0, y: 50 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.3 }}
-            viewport={{ once: true }}
-            className="col-span-1 md:col-span-2 lg:col-span-1"
-          >
-            <h4 className="text-lg font-semibold mb-4">Contact Info</h4>
-            <ul className="space-y-4">
-              <li className="flex items-start">
-                <MapPin size={20} className="mr-3 mt-1 text-teal-400 flex-shrink-0" />
-                <span className="text-blue-200">123 Business Ave, Suite 100, San Francisco, CA 94107</span>
-              </li>
-              <li className="flex items-center">
-                <Phone size={20} className="mr-3 text-teal-400 flex-shrink-0" />
-                <span className="text-blue-200">+1 (555) 123-4567</span>
-              </li>
-              <li className="flex items-center">
-                <Mail size={20} className="mr-3 text-teal-400 flex-shrink-0" />
-                <span className="text-blue-200">info@innovativebi.com</span>
-              </li>
-            </ul>
-          </motion.div>
+          </div>
+          
+          <div>
+            <h3 className="text-lg font-semibold mb-4">Contact Us</h3>
+            <address className="not-italic text-gray-400">
+              <p className="mb-2">123 Business Avenue</p>
+              <p className="mb-2">Suite 100</p>
+              <p className="mb-2">New York, NY 10001</p>
+              <p className="mb-2">Email: info@innovativebi.com</p>
+              <p>Phone: (123) 456-7890</p>
+            </address>
+          </div>
         </div>
-
-        <motion.div
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          transition={{ duration: 0.7, delay: 0.4 }}
-          viewport={{ once: true }}
-          className="pt-8 border-t border-blue-800 text-center"
-        >
-          <p className="text-blue-300">
-            © {new Date().getFullYear()} InnovativeBI. All rights reserved.
-          </p>
-        </motion.div>
+        
+        <div className="border-t border-gray-800 mt-12 pt-8 text-center text-gray-400">
+          <p>© {new Date().getFullYear()} Innovative BI. All rights reserved.</p>
+        </div>
       </div>
     </footer>
   );

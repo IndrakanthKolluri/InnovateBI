@@ -1,86 +1,63 @@
-// components/About.js
+// components/About.jsx
 import React from 'react';
-import { motion } from 'framer-motion';
-import { CheckCircle, Users, Target, Clock } from 'lucide-react';
+import { useInView } from 'react-intersection-observer';
+import Team from '../Public/images/team.jpg';
+import Office from '../Public/images/office.jpg';
+import Client from '../Public/images/client.jpg';
 
 const About = () => {
-  const strengths = [
-    {
-      icon: <Target size={24} className="text-teal-500" />,
-      title: 'Agility',
-      description: 'Quick adaptation to changing market conditions and customer needs.',
-    },
-    {
-      icon: <Users size={24} className="text-blue-500" />,
-      title: 'Support',
-      description: 'Dedicated team providing 24/7 support and guidance.',
-    },
-    {
-      icon: <CheckCircle size={24} className="text-purple-500" />,
-      title: 'Expertise',
-      description: 'Deep industry knowledge and technical proficiency.',
-    },
-    {
-      icon: <Clock size={24} className="text-pink-500" />,
-      title: 'Efficiency',
-      description: 'Streamlined processes that deliver results faster.',
-    },
-  ];
-
+  const [ref, inView] = useInView({ triggerOnce: true, threshold: 0.3 });
+  
   return (
-    <section id="about" className="py-20 bg-white">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-          <motion.div
-            initial={{ opacity: 0, x: -50 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.7 }}
-            viewport={{ once: true }}
-            className="relative"
-          >
-            <div className="rounded-2xl overflow-hidden shadow-lg">
+    <section id="about" className="py-16 md:py-24 bg-gradient-to-b from-blue-100 to-blue-50">
+      <div className="container mx-auto px-4 md:px-6">
+        <div className="flex flex-col md:flex-row items-center">
+          <div className="md:w-1/2 mb-10 md:mb-0">
+            <div 
+              ref={ref}
+              className={`relative transition-all duration-700 ${inView ? 'opacity-100 translate-x-0' : 'opacity-0 -translate-x-10'}`}
+            >
+              <div className="absolute -inset-4 bg-blue-200 rounded-lg blur opacity-30"></div>
               <img 
-                src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1770&q=80" 
-                alt="InnovativeBI Team" 
-                className="w-full h-auto object-cover"
+                src={Office} 
+                alt="About Innovative BI Team" 
+                className="relative rounded-lg shadow-lg z-10"
               />
+              <div className="absolute -bottom-4 -right-4 bg-white p-2 rounded-lg shadow-lg z-20">
+                <img 
+                  src={Team} 
+                  alt="Our Office" 
+                  className="h-24 w-32 rounded object-cover"
+                />
+              </div>
+              <div className="absolute -top-4 -left-4 bg-white p-2 rounded-lg shadow-lg z-20">
+                <img 
+                  src={Client} 
+                  alt="Client Meeting" 
+                  className="h-24 w-32 rounded object-cover"
+                />
+              </div>
             </div>
-            <div className="absolute -inset-4 bg-gradient-to-r from-teal-400 to-purple-500 rounded-2xl opacity-20 blur-xl -z-10"></div>
-          </motion.div>
-
-          <motion.div
-            initial={{ opacity: 0, x: 50 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.7, delay: 0.2 }}
-            viewport={{ once: true }}
-            className="space-y-6"
-          >
-            <h2 className="text-3xl md:text-4xl font-bold text-gray-900">Why Choose InnovativeBI?</h2>
-            <p className="text-lg text-gray-600">
-              With over 15 years of experience, we've helped businesses transform their operations through cutting-edge technology and data-driven insights. Our team of experts is dedicated to delivering solutions that drive real business value.
+          </div>
+          <div className="md:w-1/2 md:pl-12">
+            <h2 className="text-3xl md:text-4xl font-bold text-blue-800 mb-6">About Innovative BI</h2>
+            <p className="text-lg text-blue-700 mb-6">
+              Innovative BI is a leading provider of business intelligence solutions that help organizations transform raw data into actionable insights. With over a decade of experience, we've helped businesses across various industries make data-driven decisions that drive growth and efficiency.
             </p>
-            
-            <div className="space-y-4">
-              {strengths.map((strength, index) => (
-                <motion.div
-                  key={index}
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.5, delay: index * 0.1 }}
-                  viewport={{ once: true }}
-                  className="flex items-start space-x-4"
-                >
-                  <div className="flex-shrink-0 mt-1 bg-blue-50 p-2 rounded-lg">
-                    {strength.icon}
-                  </div>
-                  <div>
-                    <h3 className="text-lg font-semibold text-gray-900">{strength.title}</h3>
-                    <p className="text-gray-600">{strength.description}</p>
-                  </div>
-                </motion.div>
-              ))}
+            <p className="text-lg text-blue-700 mb-8">
+              Our team of experts combines technical expertise with industry knowledge to deliver customized solutions that address your unique challenges and opportunities.
+            </p>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div className="bg-gradient-to-r from-blue-600 to-blue-800 text-white rounded-xl p-6 shadow-lg transform transition-transform duration-300 hover:scale-105 hover:shadow-xl">
+                <h3 className="font-semibold text-xl mb-3">Our Expertise</h3>
+                <p className="opacity-90">15+ years of experience in delivering cutting-edge IT solutions and consulting services.</p>
+              </div>
+              <div className="bg-gradient-to-r from-blue-500 to-blue-700 text-white rounded-xl p-6 shadow-lg transform transition-transform duration-300 hover:scale-105 hover:shadow-xl">
+                <h3 className="font-semibold text-xl mb-3">Our Approach</h3>
+                <p className="opacity-90">Client-centric methodology focused on delivering measurable results and ROI.</p>
+              </div>
             </div>
-          </motion.div>
+          </div>
         </div>
       </div>
     </section>
